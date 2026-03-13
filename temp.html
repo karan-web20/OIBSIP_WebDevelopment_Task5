@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+ <style>
+ 
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+    margin: 0;
+}
+
+.box {
+    background: white;
+    padding: 40px;
+    border-radius: 50px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    width: 320px;
+}
+
+h1 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #74ebd5;
+}
+
+button {
+    padding: 10px 15px;
+    margin: 8px 5px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+    color: white;
+}
+
+button:first-of-type {
+    background: #4CAF50;
+}
+
+button:last-of-type {
+    background: #2196F3;
+}
+
+.fer{
+     background: rgb(231, 80, 80);
+}
+
+button:hover {
+    opacity: 0.85;
+    transform: scale(1.05);
+}
+
+#result {
+    margin-top: 20px;
+    color: #444;
+}
+
+
+ </style>
+<body>
+<div class="box">
+    <h1>Temperature Converter</h1>
+
+<input id="tempInput" placeholder="Enter temperature">
+<br><br>
+
+<button onclick="toCelsius()">Convert to Celsius</button>
+<button class="fer" onclick="toFahrenheit()">Convert to Fahrenheit</button>
+<button onclick="clearInput()">Delete</button>
+
+<h3 id="result"></h3>
+</div>
+
+<script>
+function toCelsius() {
+    let temp = document.getElementById("tempInput").value;
+    let result = (temp - 32) * 5/9;
+    document.getElementById("result").innerText = result + " °C";
+}
+
+function toFahrenheit() {
+    let temp = document.getElementById("tempInput").value;
+    let result = (temp * 9/5) + 32;
+    document.getElementById("result").innerText = result + " °F";
+}
+
+function clearInput() {
+    document.getElementById("tempInput").value = "";
+    document.getElementById("result").innerHTML = "";
+}
+
+
+
+</script>
+
+</body>
+</html>
